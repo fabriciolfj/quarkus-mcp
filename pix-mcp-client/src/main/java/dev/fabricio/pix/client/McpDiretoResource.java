@@ -28,6 +28,10 @@ public class McpDiretoResource {
     @McpClientName("pix")
     McpClient pix;
 
+    @Inject
+    @McpClientName("computer")
+    McpClient computer;
+
     public record ToolInfo(String nome, String descricao, String schema) {
     }
 
@@ -48,5 +52,16 @@ public class McpDiretoResource {
                 .arguments("{\"endToEndId\":\"" + endToEndId + "\"}")
                 .build();
         return String.valueOf(pix.executeTool(request));
+    }
+
+    @GET
+    @Path("/computer/{type}")
+    public String queryComponent(@PathParam("type") String type) {
+        var request = ToolExecutionRequest.builder()
+                .name("query_components")
+                .arguments("{\"type\":\"" + type + "\"}")
+                .build();
+
+        return String.valueOf(computer.executeTool(request));
     }
 }
